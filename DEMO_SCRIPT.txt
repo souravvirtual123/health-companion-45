@@ -1,0 +1,35 @@
+[0:00 — HOOK]
+Hello everyone. As we age, keeping track of daily medications, scheduling regular medical checkups, and monitoring our vitals becomes both challenging and high-risk if done incorrectly. Health Companion 45 is here to solve that problem, acting as an intelligent, safe, and proactive medical concierge designed specifically for adults over 45.
+
+(pause)
+
+[0:20 — WHAT IT IS]
+Belonging to the Concierge Agents track, this companion coordinates medication regimes, evaluates vital health readings like blood pressure or glucose, and helps schedule upcoming checkups—all within a highly secured, human-verified architecture.
+
+(pause)
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+At a glance, Health Companion 45 represents a cinematic, modern AI wellness portal, providing pill tracking, vital evaluations, and security gates to empower users to take control of their health securely.
+
+(pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through the architecture that makes this work. When the user sends a message, it enters the Security Checkpoint first, where it scrubs PII, checks for prompt injection, and verifies medical consent. From there, clean queries route to the Orchestrator Node, which acts as the main hub. The orchestrator delegates queries to our specialized LlmAgent team: the Medication Specialist for medications and checkups, or the Metrics Evaluator for vitals. Both specialists connect to the HealthCompanionService MCP Server to query daily reminders, check for drug interactions, or validate vital ranges. If a specialist proposes a database change—like scheduling a checkup or logging a new pill—the Workflow routes to the HITL Confirmation Node to wait for explicit human approval before concluding at the Final Output Node.
+
+(pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see it in action. If I first ask the companion: "Hi, I need help adding a medication," you will see the Security Checkpoint node intercept the message and prompt: "Welcome to Health Companion 45. Please read and reply 'I consent' to allow us to assist..." (pause) Next, after typing "I consent" and telling the agent: "Please add a new medication: Lisinopril 10mg once daily," the Medication Specialist triggers the propose_action tool, causing the workflow to pause at the HITL node. The screen asks: "Please confirm to proceed with this action: Lisinopril 10mg once daily? (Reply 'Yes' or 'No')". (pause) Once I reply "Yes", the action is committed to state. Finally, if I type: "I just checked my blood pressure and it is 142/92. Should I be worried?", the Metrics Evaluator calls the MCP server tool log_vital_reading, returning the warning: "Logged Blood Pressure: 142/92 mmHg. Status: Elevated / Stage 2 Hypertension. Please rest and re-measure..."
+
+(pause)
+
+[3:00 — SECURITY & MCP]
+What makes this system robust is its safety-first design. The Security Checkpoint scrubs sensitive PII, blocks prompt injections, and saves structured JSON audit logs. Meanwhile, the MCP Server runs locally to ensure drug interaction checks and vital analyses happen seamlessly without compromising patient privacy.
+
+(pause)
+
+[3:30 — IMPACT / CLOSE]
+Health Companion 45 acts as a reliable first-line assistant for individuals and their caretakers, minimizing medication errors and promoting wellness. It shows how multi-agent orchestration and local tool execution can make AI-driven healthcare guidance safe, reliable, and accessible. Thank you.
